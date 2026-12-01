@@ -3935,7 +3935,9 @@ function renderGuide(){
         '</div></section>'+
         '<section class="card guide-card"><h3>'+icon('guide',17)+'翻研：自选文章翻译</h3><div class="guide-list">'+
           '<div class="guide-li"><span class="bullet"></span><div>在「翻研」的「自选文章练习」中选择中译英或英译汉，粘贴原文或上传 TXT、DOCX 文件，检查文字后点击「开始自选文章练习」。文件只提取文字，不保证保留格式。</div></div>'+
-          '<div class="guide-li"><span class="bullet"></span><div>填写译文并提交后查看逐句反馈、参考译文、语块连线图与语法讲解；点击解析中的英文单词可查词并编辑释义，保存到错题本。可将英文句子加入句研，或在历史翻译库中继续练习。AI 结果可能有误，请自行核对。</div></div>'+
+          '<div class="guide-li"><span class="bullet"></span><div>填写译文并提交后，长文会按原句分批评阅；中断后可打开历史练习，使用相同草稿继续逐句评阅。修改草稿后可恢复进度对应的旧草稿，或提交新草稿替换未完成进度；按新规则重新断句会删除未完成的分批结果。每批都会发送全文译文，可能增加费用并涉及隐私。</div></div>'+
+          '<div class="guide-li"><span class="bullet"></span><div>逐句反馈中的「查看句子分析」打开侧栏，查看融合的语块连线图、结构及语法讲解；在侧栏可逐句重新翻译，草稿自动保存，并可展开参考译文。点击英文单词打开查词弹窗，可编辑释义并保存到错题本。</div></div>'+
+          '<div class="guide-li"><span class="bullet"></span><div>可将英文句子加入句研，在历史翻译库继续练习或删除记录；删除会一并删除原文、译文和反馈且无法撤销。旧历史数据会保留。AI 对译文对应关系及评判的判断可能有误，未识别到译文不代表确定漏译，请自行核对。</div></div>'+
           '<div class="guide-li"><span class="bullet"></span><div>原有 AI 生成中译英练习仍在下方：可选词库、句研比例及参考文章。自选文章使用原文，不会先由 AI 改写。</div></div>'+
           '<div class="guide-li"><span class="bullet"></span><div>提交反馈需要联网和有效的 DeepSeek API Key，原文与译文会发送给 AI 服务，请勿提交敏感或无权分享的内容。</div></div>'+
         '</div></section>'+
@@ -3978,7 +3980,7 @@ function renderGuide(){
 }
 
 /* Release notice is deliberately separate from learning and cloud state. */
-const RELEASE_NOTICE_VERSION = '1.2.0';
+const RELEASE_NOTICE_VERSION = '1.2.1';
 const dismissedReleaseNotices = new Set();
 function releaseNoticeKey(account){ return 'ciyan_release_notice_'+RELEASE_NOTICE_VERSION+'_'+encodeURIComponent(account.id); }
 function showReleaseNotice(account){
@@ -3988,11 +3990,11 @@ function showReleaseNotice(account){
   try { if(localStorage.getItem(key)==='1') return; } catch(e) {}
   const dlg = document.getElementById('releaseNoticeModal');
   if(!dlg || dlg.open) return;
-  dlg.innerHTML = '<div class="modal-head"><div class="modal-head-text"><h2 id="releaseNoticeTitle">v1.2.0 更新：阅读与句子研习</h2><p>从阅读、句子到翻译，用语块看清句子结构。</p></div><button class="icon-btn modal-close" data-release-close aria-label="关闭">'+icon('x',17)+'</button></div>'+
+  dlg.innerHTML = '<div class="modal-head"><div class="modal-head-text"><h2 id="releaseNoticeTitle">v1.2.1 更新：翻研体验升级</h2><p>长文评阅更从容，逐句分析与巩固更方便。</p></div><button class="icon-btn modal-close" data-release-close aria-label="关闭">'+icon('x',17)+'</button></div>'+
     '<div class="modal-body"><div class="guide-list">'+
-    '<div class="guide-li"><span class="bullet"></span><div><b>阅研：</b>导入或粘贴文章，点击单词查词，点击句子后解析或长按句子直接解析；单词、句子与识别出的固定搭配可按需收藏。</div></div>'+
-    '<div class="guide-li"><span class="bullet"></span><div><b>语块图与交互：</b>阅研、句研和翻研的句子解析可展示语块翻译连线图、主干与修饰关系；句研和翻研解析中的英文单词可点击查词、编辑释义并保存到错题本。</div></div>'+
-    '<div class="guide-li"><span class="bullet"></span><div><b>句研与翻研：</b>句库解析可展开或收起；句研支持选择句库进行双向翻译练习，翻研支持自选文章和逐句反馈。具体操作见「使用说明」。</div></div>'+
+    '<div class="guide-li"><span class="bullet"></span><div><b>长文分批与续评：</b>长文章按原句分批评阅，中断后可继续；进度对应提交时的草稿。每批发送全文译文，可能增加费用并涉及隐私。</div></div>'+
+    '<div class="guide-li"><span class="bullet"></span><div><b>句子侧栏：</b>逐句反馈可打开融合语块连线图与语法讲解的句子分析，在侧栏重新翻译并对照参考译文；点击英文单词打开查词弹窗。</div></div>'+
+    '<div class="guide-li"><span class="bullet"></span><div><b>历史与性能：</b>历史翻译记录可删除，删除后无法撤销；长文处理与交互性能得到优化，旧历史数据保留。具体操作见「使用说明」。</div></div>'+
     '<div class="guide-li"><span class="bullet"></span><div>AI 查词、解析和评判需要联网及有效的 DeepSeek API Key，相关学习材料与答案会发送给 AI 服务；请勿提交敏感或无权分享的内容。AI 结果可能有误，请自行核对。</div></div></div></div>'+
     '<div class="modal-foot"><button class="btn btn-primary" data-release-close>知道了</button></div>';
   function dismiss(){
